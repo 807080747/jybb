@@ -1,8 +1,12 @@
 name: Auto IPTV CCTV
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
   schedule:
-    - cron: '0 */2 * * *' # UTC 每两小时，注意时区差
-  workflow_dispatch: # 支持手动点运行
+    - cron: '0 */2 * * *'
+  workflow_dispatch:
 
 jobs:
   run:
@@ -21,8 +25,8 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Run iptv filter
-        run: node main.js
+      - name: Run conve.js
+        run: node conve.js
 
       - name: Commit & Push
         run: |
