@@ -24,8 +24,8 @@ const GLOBAL_TIMEOUT = 15000;
 const adKeywords = ["广告", "购物", "付费", "商城", "游戏推广", "财经广告", "弹窗", "TG频道"];
 const urlSet = new Set();
 
-// 目标台，宽松匹配：CCTV1、CCTV4、CCTV5、CCTV5+、CCTV9、CCTV10、CCTV12、CCTV13
-const allowKeys = [
+// 白名单
+const allowSet = new Set([
   "CCTV1",
   "CCTV4",
   "CCTV5",
@@ -34,7 +34,7 @@ const allowKeys = [
   "CCTV10",
   "CCTV12",
   "CCTV13"
-];
+]);
 
 function pushChannel(name, url, group, totalOutput, ungroupedChannels, groupDone) {
   if (urlSet.has(url)) return;
@@ -43,12 +43,15 @@ function pushChannel(name, url, group, totalOutput, ungroupedChannels, groupDone
   const invalidUrl = !url.startsWith("http");
   if (isAd || invalidUrl) return;
 
-  // 清理符号空格，统一大写
   const cleanName = name.replace(/[\s\-\+]/g, "").toUpperCase();
-  const pass = allowKeys.some(key => {
-    const ck = key.replace(/[\s\-\+]/g, "").toUpperCase();
-    return cleanName.includes(ck);
-  });
+  const reg = /CCTV(\d+\+?)/i;
+  const match = cleanName.match(reg);
+  let pass = false;
+  if (match) {
+    const tag = "CCTV" + match[1];
+    pass = allowSet.has(tag);
+  }
+
   if (!pass) return;
 
   urlSet.add(url);
