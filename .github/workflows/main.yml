@@ -1,0 +1,33 @@
+name: Auto IPTV CCTV
+on:
+  schedule:
+    - cron: '0 */2 * * *' # UTC 每两小时，注意时区差
+  workflow_dispatch: # 支持手动点运行
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run iptv filter
+        run: node main.js
+
+      - name: Commit & Push
+        run: |
+          git config --local user.name "github-actions[bot]"
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git add live.txt
+          git commit -m "auto update live.txt" || echo "no changes"
+          git push
