@@ -1,39 +1,33 @@
-name: Auto Conve IPTV
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
+name: Auto IPTV CCTV
 on:
   schedule:
-    - cron: '0 */2 * * *'
-  workflow_dispatch:
+    - cron: '0 */2 * * *' # UTC 每两小时，注意时区差
+  workflow_dispatch: # 支持手动点运行
 
 jobs:
-  build:
+  run:
     runs-on: ubuntu-latest
     steps:
-      - name: 拉取仓库代码
+      - name: Checkout
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: 安装Node环境
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
 
-      - name: 安装依赖
+      - name: Install dependencies
         run: npm install
 
-      - name: 执行转换脚本
-        run: node conve.js
+      - name: Run iptv filter
+        run: node main.js
 
-      - name: 提交更新后的 live.txt
+      - name: Commit & Push
         run: |
-          git config --global user.name "GitHub Actions"
-          git config --global user.email "actions@github.com"
-          git fetch origin main
-          git pull origin main --no-edit
+          git config --local user.name "github-actions[bot]"
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git add live.txt
-          git commit -m "Auto update iptv list" || echo "无内容无需提交"
-          git push origin main
+          git commit -m "auto update live.txt" || echo "no changes"
+          git push
