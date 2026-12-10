@@ -7,7 +7,7 @@ const SOURCE_LIST = [
     url: "https://gh-proxy.com/https://raw.githubusercontent.com/xJEYDAin/iptv/main/output/all_merged.m3u"
   },
   {
-    url: "86685554"
+    url: "http://88.is-great.org/8/i/%E5%9C%B0%E5%9C%B0%E6%96%B9%E5%8F%B0%E7%BB%84%E6%92%AD.txt"
   },
   {
     url: "https://gh-proxy.org/https://raw.githubusercontent.com/a2256569/tv/refs/heads/main/lnlt.txt"
@@ -16,7 +16,7 @@ const SOURCE_LIST = [
     url: "https://cnb.cool/opend4/tv-and-iptv/-/git/raw/main/live.m3u"
   },
   {
-    url: "https://gh-proxy.org/https://raw.githubusercontent.com/q1017673817/iptvz/refs/heads/main/%E7%BB%84%E6%92%AD_%E5%B9%BF%E8%A5%BF%E7%94%B5%E4%BF%A1.txt"
+    url: "11111111"
   }
 ];
 
