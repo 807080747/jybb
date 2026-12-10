@@ -7,7 +7,7 @@ const SOURCE_LIST = [
     url: "https://gh-proxy.com/https://raw.githubusercontent.com/xJEYDAin/iptv/main/output/all_merged.m3u"
   },
   {
-    url: "https://cdn.jsdelivr.net/gh/alantang1977/iptv_api@master/output/live_ipv4.m3u"
+    url: "86685554"
   },
   {
     url: "https://gh-proxy.org/https://raw.githubusercontent.com/a2256569/tv/refs/heads/main/lnlt.txt"
