@@ -147,5 +147,3 @@ CCTV10,https://cdn.metvbox.stream/v2/live/hv5gxvmgu90u/b490f5a4578e0e98/476896.m
 CCTV12,http://cdn5.163189.xyz/163189/cctv12
 CCTV-4K,https://cdn.metvbox.stream/v2/live/hv5gxvmgu90u/b490f5a4578e0e98/708821.m3u8
 CCTV+1,https://cd-live-stream.news.cctvplus.com/live/smil:CHANNEL1.smil/playlist.m3u8
-🇨🇳 中国源,#genre#
-CCTV4K真,http://vip1.xinketongxun.fun:8082/tsfile/live/1026_1.m3u8
