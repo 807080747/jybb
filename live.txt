@@ -140,11 +140,8 @@ CCTV4美洲,http://82.157.146.229:8900/play/608807416
 📺 央视频道,#genre#
 CCTV1,http://cdn5.163189.xyz/163189/cctv1
 CCTV4,http://cdn5.163189.xyz/163189/cctv4
-CCTV5,http://192.151.150.154/live/cctv5hd.m3u8
 CCTV5+,https://php.jdshipin.com/TVOD/iptv.php?id=cctv5p
 CCTV9,http://cdn5.163189.xyz/163189/cctv9
 CCTV10,https://cdn.metvbox.stream/v2/live/hv5gxvmgu90u/b490f5a4578e0e98/476896.m3u8
 CCTV12,http://cdn5.163189.xyz/163189/cctv12
 CCTV+1,https://cd-live-stream.news.cctvplus.com/live/smil:CHANNEL1.smil/playlist.m3u8
-🇨🇳 中国源,#genre#
-CCTV4K真,http://vip1.xinketongxun.fun:8082/tsfile/live/1026_1.m3u8
